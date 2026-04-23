@@ -1,0 +1,86 @@
+<section class="ficha-wrapper" [style.backgroundColor]="colorFavorito">
+  <header class="ficha-header">
+    <h1>Ficha Interactiva del Estudiante Unipaz</h1>
+    <!-- Interpolation solicitada por el taller. -->
+    <p>Hola, {{ nombre || 'estudiante' }}, estudiante de {{ programa }} — Unipaz</p>
+  </header>
+
+  <form class="ficha-form" (submit)="$event.preventDefault()">
+    <label>
+      Nombre
+      <input
+        type="text"
+        name="nombre"
+        [(ngModel)]="nombre"
+        (ngModelChange)="actualizarNombre($event)"
+        placeholder="Nombre completo"
+      />
+    </label>
+
+    <label>
+      Codigo
+      <input type="number" name="codigo" [(ngModel)]="codigo" min="1" placeholder="Codigo" />
+    </label>
+
+    <label>
+      Programa
+      <select name="programa" [(ngModel)]="programa">
+        @for (item of programas; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Semestre
+      <input type="number" name="semestre" [(ngModel)]="semestre" min="1" max="10" />
+    </label>
+
+    <label>
+      Correo institucional
+      <input
+        type="email"
+        name="correo"
+        [(ngModel)]="correo"
+        (ngModelChange)="actualizarCorreo($event)"
+        placeholder="usuario@unipaz.edu.co"
+      />
+      <small class="correo-check">Correo Unipaz: {{ correoValido() ? '✓' : '✗' }}</small>
+    </label>
+
+    <label class="check-row">
+      <input type="checkbox" name="tieneBeca" [(ngModel)]="tieneBeca" />
+      Tiene beca
+    </label>
+
+    <label>
+      Color favorito
+      <input type="color" name="colorFavorito" [(ngModel)]="colorFavorito" />
+    </label>
+
+    <div class="actions">
+      <!-- Property binding: se activa solo si nombre y correo tienen valor. -->
+      <button type="button" (click)="guardarFicha()" [disabled]="!puedeGuardar()">Guardar</button>
+      <button type="button" class="secondary" (click)="limpiarFicha()">Limpiar</button>
+    </div>
+  </form>
+
+  <section class="panel">
+    <!-- Property binding de clase para semestres avanzados. -->
+    <p [class.semestre-avanzado]="semestre >= 7">Semestre actual: {{ semestre }}</p>
+    <p>Estado: {{ estado() }}</p>
+    <p>Veces guardado: {{ contadorGuardados() }}</p>
+  </section>
+
+  @if (nombre.trim()) {
+    <section class="preview">
+      <h2>Vista previa</h2>
+      <p><strong>Nombre:</strong> {{ nombre }}</p>
+      <p><strong>Codigo:</strong> {{ codigo ?? 'Sin codigo' }}</p>
+      <p><strong>Programa:</strong> {{ programa }}</p>
+      <p><strong>Semestre:</strong> {{ semestre }}</p>
+      <p><strong>Correo:</strong> {{ correo || 'Sin correo' }}</p>
+      <p><strong>Beca:</strong> {{ tieneBeca ? 'Si' : 'No' }}</p>
+    </section>
+  }
+</section>
